@@ -8,15 +8,6 @@
 
 <br/>
 
-<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-<img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
-<img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
-<img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" />
-<img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white" />
-
-<br/><br/>
-
 <a href="mailto:oongguny@gmail.com"><img src="https://img.shields.io/badge/oongguny@gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white" /></a>
 <img src="https://img.shields.io/badge/Seoul,%20KR-1F3864?style=flat-square&logo=googlemaps&logoColor=white" />
 <img src="https://img.shields.io/badge/AWS%20Certified%20AI%20Practitioner-FF9900?style=flat-square&logo=amazonwebservices&logoColor=white" />
@@ -28,8 +19,8 @@
 ```python
 class OngGuny:
     def __init__(self):
-        self.role    = "Backend Engineer"
-        self.company = "메가존(주) · AI & Core Tech Lab"  # 2023.06 ~
+        self.role    = "Backend Engineer · Freelancer"
+        self.career  = ["메가존(주) · AI & Core Tech Lab"]  # 2023.06 ~ 2026.09
         self.focus   = ["LLM 운영 통제 (거버넌스 · 감사)",
                         "RAG 품질",
                         "폐쇄망(air-gapped) 환경 설계"]
@@ -115,13 +106,11 @@ class OngGuny:
 
 | 영역 | 한 일 |
 |:--|:--|
-| **PII 통제** | 탐지·차단·마스킹 **정책 설계**. 입력/출력 방향을 나눈 이벤트 코드 체계, 로깅 전용 유형의 마스킹 면제 처리 |
-| **운영 통제** | 서비스·모델·이용자·전역 **4개 축 킬스위치**, 토큰·호출 한도 집행 |
-| **성능 판단** | 한도 확인을 매 요청 DB 조회하면 I/O 부하가 커져 **Redis 캐시로 설계**, Redis 장애 시 **DB 폴백**으로 가용성 확보 |
-| **인증·권한** | 자체 JWT(계정 잠금 · IP allowlist · OTP), 역할 기반 RBAC, API Key 라이프사이클, 관리자 활동 전수 감사 |
-| **폐쇄망 배포** | 인터넷 차단 환경의 **반입·배포 단독 수행**. 오프라인 wheelhouse 빌드, lock 파일 기반 빌드, 회차별 팩·zip SHA256 매니페스트 자동 생성 |
-| **보안 게이트** | 정적분석(SAST) 통과가 배포 조건인 환경 — SQL 전량 ORM·바인드 파라미터, 보안 응답 헤더·CORS 화이트리스트 |
-| **의사결정 기록** | 아키텍처 의사결정을 **ADR로 문서화**해 감리·심의 대응 근거 확보 |
+| **관리자 콘솔** | 4개 축(서비스·모델·이용자·전역) 킬스위치, 토큰·호출 한도, PII 탐지·차단·마스킹 정책 설계 |
+| **성능 판단** | 한도 확인을 **Redis 캐시로 설계**해 DB 부하를 줄이고, 장애 시 **DB 폴백**으로 가용성 확보 |
+| **인증·권한** | 자체 JWT(계정 잠금 · IP allowlist · OTP), RBAC, API Key 라이프사이클, 관리자 활동 전수 감사 |
+| **폐쇄망 배포** | **반입·배포 단독 수행**. 오프라인 wheelhouse·lock 파일 기반 빌드, SHA256 매니페스트 자동 생성 |
+| **심의 대응** | SAST 통과가 배포 조건인 환경에서 개발, 아키텍처 의사결정을 **ADR로 문서화** |
 
 </details>
 
@@ -136,11 +125,9 @@ class OngGuny:
 수집 (Playwright · RSS)  →  임베딩 (Ollama 로컬 · 1024d)  →  중복 제거  →  분류 · 스코어링  →  대시보드
 ```
 
-- **제약이 설계를 결정했습니다.** GPU가 없고 외부 API 비용 제약이 있어 로컬 다국어 임베딩을 쓰고 `pgvector(HNSW)`로 유사도 검색
-- **중복 제거 3단계** — 제목 임베딩으로 후보를 좁히고 → 본문 길이 비율·본문 유사도로 확정 → 언론사 신뢰도로 대표 기사 선정
-- **추천** — 3축 기준 임베딩과의 유사도 분류에 Random Forest 품질 점수를 결합해 중요도 산출
-- **품질을 눈으로 보려고** 평가·피드백 API와 Precision@K 집계를 붙이고, 검수용 대시보드를 프론트엔드까지 직접 구현
-- 리다이렉트 원본 URL 보존, 수집 이전 단계의 실시간 중복 검사
+- **제약이 설계를 결정했습니다.** GPU가 없고 외부 API 비용 제약이 있어 로컬 다국어 임베딩과 `pgvector(HNSW)`로 유사도 검색
+- **중복 제거 3단계** — 제목 임베딩으로 후보 축소 → 본문 길이 비율·유사도로 확정 → 언론사 신뢰도로 대표 기사 선정
+- **추천과 검증** — 유사도 분류에 Random Forest 품질 점수를 결합하고, Precision@K 집계와 검수용 대시보드까지 직접 구현
 
 </details>
 
@@ -151,10 +138,9 @@ class OngGuny:
 
 > 사내 문서를 올려 RAG로 검색·질의응답하는 시스템. 백엔드 기능 개발을 맡았습니다.
 
-- **답변 출처 추적** — 답변 생성 후 LLM 구조화 출력으로 *실제 참조한* 페이지를 판별해 출처로 저장. WebSocket으로 내려주고 원문 조회 API 제공
-- **인제스트 결과 보정** — 사용자가 페이지·표 단위로 고치면 임베딩을 재생성하고 원본 복원도 가능하게 설계
-- **포맷 확장** — PPTX는 headless LibreOffice로 PDF 변환 후 인제스트, 이미지 업로드·요약 추가
-- **멀티 LLM** — 사용자별 LLM API 키 관리, Redis 기반 모델 캐시, GPT · Gemini · Claude 확장
+- **답변 출처 추적** — LLM 구조화 출력으로 *실제 참조한* 페이지를 판별해 출처로 저장하고 원문 조회 API 제공
+- **인제스트 결과 보정** — 페이지·표 단위로 고치면 임베딩을 재생성하고, 원본 복원도 가능하게 설계
+- **포맷·모델 확장** — PPTX·이미지 인제스트, 사용자별 LLM API 키 관리, GPT · Gemini · Claude 지원
 
 </details>
 
@@ -173,13 +159,13 @@ class OngGuny:
 
 **컨텍스트를 관리합니다**
 
-`CLAUDE.md`에 프로젝트 구조 · 컨벤션 · 의사결정 맥락을 적어 세션이 바뀌어도 같은 기준으로 작업하게 합니다.
+`CLAUDE.md`에 구조 · 컨벤션 · 의사결정 맥락을 적어 세션이 바뀌어도 같은 기준으로 작업합니다.
 
 </td><td width="50%" valign="top">
 
 **보안을 먼저 명문화합니다**
 
-KISA 시큐어코딩 기준과 비밀값 하드코딩 금지를 사전에 규칙으로 박아 **코드 생성 단계부터** 심의 기준을 반영합니다.
+KISA 시큐어코딩 기준을 규칙으로 두어 **코드 생성 단계부터** 반영합니다.
 
 </td></tr>
 <tr><td width="50%" valign="top">
@@ -192,7 +178,7 @@ KISA 시큐어코딩 기준과 비밀값 하드코딩 금지를 사전에 규칙
 
 **워크플로우를 직접 설계합니다**
 
-의사결정 · 작업완료 · 문제해결 · 설계변경 4개 트리거로 작업 로그를 자동 기록하는 **Custom Skill을 직접 만들었습니다.** Slash Command로 취합해 일일 보고서를 생성하고, 7일 경과 로그 압축과 월간 요약까지 라이프사이클을 관리합니다.
+작업 로그 기록부터 일일 보고서, 월간 요약까지 이어지는 **Custom Skill을 직접 만들었습니다.**
 
 </td></tr>
 </table>
