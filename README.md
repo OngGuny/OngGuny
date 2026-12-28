@@ -26,7 +26,7 @@ class OngGuny:
                         "폐쇄망(air-gapped) 환경 설계"]
 
     def how_i_work(self):
-        return "필요하면 프론트엔드와 인프라까지 직접 맡습니다"
+        return "백엔드부터 프론트엔드, 인프라까지 직접 다 합니다"
 ```
 
 <br/>
